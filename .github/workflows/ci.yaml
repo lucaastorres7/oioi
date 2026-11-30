@@ -41,6 +41,13 @@ jobs:
           fi
 
           echo "::notice::Título válido!"
+
+          TYPE="${BASH_REMATCH[1]}"
+          echo "::notice::Título válido! Aplicando label '$TYPE'..."
+
+          # Cria a label caso ela ainda não exista no repositório e aplica no PR
+          gh label create "$TYPE" --force --description "Tipo: $TYPE" || true
+          gh pr edit "$PR_NUMBER" --add-label "$TYPE"
       
       - name: 4. Etiquetar tamanho do PR
         uses: codelytv/pr-size-labeler@v1
