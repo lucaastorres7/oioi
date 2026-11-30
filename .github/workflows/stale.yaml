@@ -1,7 +1,7 @@
 name: Limpar PRs e Issues Abandonados (Central)
 
 on:
-  workflow_call:
+  workflow_dispatch: 
 
 permissions:
   pull-requests: write
