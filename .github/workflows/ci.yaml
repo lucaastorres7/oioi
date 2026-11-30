@@ -32,6 +32,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check PR Title
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           PR_TITLE="${{ github.event.pull_request.title }}"
           
