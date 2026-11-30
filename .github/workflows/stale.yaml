@@ -1,0 +1,26 @@
+name: Limpar PRs e Issues Abandonados (Central)
+
+on:
+  workflow_call:
+
+permissions:
+  pull-requests: write
+
+jobs:
+  stale:
+    name: Verificar itens inativos
+    runs-on: ubuntu-latest
+    steps:
+      - name: Marcar e fechar PRs/Issues inativos
+        uses: actions/stale@v9
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          days-before-pr-stale: 14
+          days-before-pr-close: 7
+          stale-pr-message: >
+            Este Pull Request está sem atividade há 14 dias. 
+            Ele será fechado automaticamente em 7 dias se não houver atualização.
+          close-pr-message: >
+            Fechando este PR automaticamente por inatividade.
+          stale-pr-label: 'stale'
+          exempt-pr-labels: 'pinned,security,wip-longo'
